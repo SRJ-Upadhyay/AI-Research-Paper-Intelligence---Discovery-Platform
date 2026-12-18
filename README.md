@@ -25,7 +25,7 @@ Console version (no UI): `python cli.py`
 
 ## Project structure
 ```
-app.py              Streamlit UI (5 pages)
+app.py              Streamlit UI 
 cli.py              Console menu to test every feature
 src/config.py       LLM, embeddings, folders, helpers
 src/*.py            One module per feature
@@ -37,6 +37,3 @@ data/               Created at runtime: PDFs, FAISS indexes, library.json
 - Free Gemini keys have rate limits. If indexing a long PDF hits them, set `EMBEDDING_BACKEND=local` (see `.env.example`) to use MiniLM embeddings. Delete `data/indexes` when you switch backends.
 - arXiv allows about one request every 3 seconds, so searches take a moment.
 - PDF export uses built-in fonts, so symbols like Greek letters show as `?`.
-
-## Deploy (public link)
-Push to GitHub, create a Render web service from the repo (it reads `render.yaml`), and add `GOOGLE_API_KEY` as an environment variable. Render's free tier has temporary disk, so the library resets when the service restarts.
